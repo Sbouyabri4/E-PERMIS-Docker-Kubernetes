@@ -1,0 +1,94 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: appdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./backend/efine.sql:/docker-entrypoint-initdb.d/efine.sql
+    networks:
+      - app_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../docker/backend.Dockerfile
+    container_name: backend_app
+    restart: unless-stopped
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/frontend.Dockerfile
+    container_name: frontend_app
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/var/www/html
+    depends_on:
+      - backend
+    networks:
+      - app_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_USER: appuser
+      PMA_PASSWORD: apppass
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  caddy_private:
+    image: caddy:2
+    container_name: caddy_private
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile.private:/etc/caddy/Caddyfile
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - app_network
+
+
+  caddy_public:
+    image: caddy:2
+    container_name: caddy_public
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile.public:/etc/caddy/Caddyfile
+    networks:
+      - app_network
+
+ 
+
+
+
+volumes:
+  db_data:
+
+networks:
+  app_network:
+    driver: bridge

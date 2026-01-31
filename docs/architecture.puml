@@ -1,0 +1,44 @@
+@startuml
+title E-PERMIS - Architecture DevOps (Docker + Cloudflare + Kubernetes)
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+actor "Utilisateur" as user
+
+package "Accès Public (HTTPS)" {
+  component "Cloudflare Quick Tunnel\n(cloudflared)" as cf
+}
+
+package "Machine Hôte (Windows)\nDocker Desktop" {
+
+  component "Caddy (Reverse Proxy)\nPoint d'entrée unique :80" as caddy
+
+  node "Docker Network\n(app_network)" {
+    component "Frontend PHP\n(frontend_app)" as fe
+    component "Backend PHP\n(backend_app)" as be
+    database "MySQL 8\n(mysql_db)" as db
+    component "PhpMyAdmin\n(phpmyadmin)" as pma
+  }
+}
+
+user --> cf : HTTPS
+cf --> caddy : Tunnel vers origine\nhttp://host.docker.internal:80
+
+caddy --> fe : / (site)
+caddy --> be : /api (backend)
+
+be --> db : MySQL (3306)\ninterne réseau
+pma --> db : MySQL (3306)\ninterne réseau
+
+note right of db
+Persistance via volume:
+db_data
+end note
+
+note bottom of caddy
+Aucun port DB exposé.
+Seuls :80 (Caddy) et :8081 (PhpMyAdmin local).
+end note
+
+@enduml

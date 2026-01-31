@@ -1,0 +1,25 @@
+# Docker
+**/node_modules
+**/vendor
+*.log
+
+# Env files
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Kubernetes
+*.log
+
+# Database
+*.sql.bak
+
+# Cloudflare
+cloudflared/
