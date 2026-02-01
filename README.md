@@ -1,9 +1,9 @@
-Développé par : Mohamed Bouyabri 
-Dans le cadre du cours de : M. Antoine Grea
+Développé par : **Mohamed Bouyabri 
+Dans le cadre du cours de : **M. Antoine Grea
 
 
-E-PERMIS – Architecture DevOps & Déploiement Micro-Services
-📝 Description du Projet
+## E-PERMIS – Architecture DevOps & Déploiement Micro-Services
+📝# Description du Projet
 
 E-PERMIS est une application web de gestion des permis de conduire et des infractions routières.
 Le projet a été réalisé dans le cadre d’un projet DevOps encadré par M. Antoine Grea.
@@ -11,7 +11,7 @@ Le projet a été réalisé dans le cadre d’un projet DevOps encadré par M. A
 L’objectif principal du projet n’est pas seulement le développement de l’application, mais surtout la mise en place d’une infrastructure professionnelle, basée sur des micro-services conteneurisés, un reverse proxy, un accès HTTPS public sécurisé, et une orchestration Kubernetes.
 
 
-Technologies Utilisées
+# Technologies Utilisées
 
 Ce projet s’appuie sur les technologies suivantes :
 
@@ -34,8 +34,8 @@ Dockge – Dashboard de gestion Docker
 Kubernetes (Minikube) – Orchestration des conteneurs
 
 
-🤖 Fonctionnalités Principales
-👤 Côté Citoyen (Frontend)
+🤖 ## Fonctionnalités Principales
+👤 **Côté Citoyen (Frontend)
 
 Création de compte
 
@@ -49,7 +49,7 @@ Envoi de réclamations
 
 Notifications automatiques par email
 
-🛠️ Côté Administration (Backend)
+🛠️ **Côté Administration (Backend)
 
 Connexion administrateur
 
@@ -63,7 +63,7 @@ Gestion des réclamations
 
 Interaction avec la base de données MySQL
 
-⚙️ Infrastructure
+⚙️ ## Infrastructure
 
 Architecture Frontend / Backend / Database séparée
 
@@ -117,7 +117,6 @@ Exemple de lien généré :
 https://sri-avoiding-recommendations-glass.trycloudflare.com/
 Le lien change à chaque exécution et nécessite que la commande cloudflared reste active.
 
-(capture d'écraaaaaaaaaaaaaaaaan)
 
 Kubernetes (Minikube)
 
